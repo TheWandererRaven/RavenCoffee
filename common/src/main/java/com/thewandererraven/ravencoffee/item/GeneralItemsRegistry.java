@@ -9,10 +9,13 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.component.ItemLore;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -114,13 +117,13 @@ public class GeneralItemsRegistry {
                     .food((new FoodProperties.Builder())
                             .nutrition(12)
                             .saturationModifier(0.15f)
-                            .build()
+                            .build(),
+                            Consumables.CHORUS_FRUIT
                     )
             ));
     public static final String _muffin_id = "muffin";
-    // TODO: Create muffin food item
     public static final RegistryObject<Item> MUFFIN =
-            ITEMS.register(_muffin_id, () -> new Item(new Item.Properties()
+            ITEMS.register(_muffin_id, () -> new MuffinItem(new Item.Properties()
                     .setId(ResourceKey.create(
                             Registries.ITEM,
                             ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, _muffin_id)
@@ -356,8 +359,33 @@ public class GeneralItemsRegistry {
                             .food((new FoodProperties.Builder())
                                     .nutrition(11)
                                     .saturationModifier(1.2f/2f)
-                                    .build()
+                                    .build(),
+                            Consumables.defaultFood()
+                                    .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.SLOWNESS, 5 * 60 * 20, 5))).build()
                             ).component(DataComponents.LORE,new ItemLore(generateComponentTranslatableByItemId(_brownie_block_item_id, true)))
+            ));
+
+    public static final String _rosca_de_reyes_id = "rosca_de_reyes";
+    public static final RegistryObject<Item> ROSCA_DE_REYES =
+            ITEMS.register(_rosca_de_reyes_id, () -> new BlockItem(
+                    BlocksRegistry.ROSCA_DE_REYES.get(),
+                    new Item.Properties()
+                            .setId(ResourceKey.create(
+                                    Registries.ITEM,
+                                    ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, _rosca_de_reyes_id)
+                            ))
+                            .component(DataComponents.LORE,new ItemLore(generateComponentTranslatableByItemId(_rosca_de_reyes_id, true)))
+            ));
+
+    public static final String _tiramisu_id = "tiramisu";
+    public static final RegistryObject<Item> TIRAMISU =
+            ITEMS.register(_tiramisu_id, () -> new BlockItem(
+                    BlocksRegistry.TIRAMISU.get(),
+                    new Item.Properties()
+                            .setId(ResourceKey.create(
+                                    Registries.ITEM,
+                                    ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, _tiramisu_id)
+                            ))
             ));
 
     public static final String _coffee_machine_item_id = "coffee_machine";

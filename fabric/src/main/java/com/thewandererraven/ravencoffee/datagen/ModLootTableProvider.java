@@ -20,6 +20,8 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
                 this.add(dataGenBlock.mainBlock, dataGenBlock.lootTable);
             else if(dataGenBlock.lookupLootTable != null)
                 this.add(dataGenBlock.mainBlock, dataGenBlock.lookupLootTable.apply(registries));
+            else
+                this.add(dataGenBlock.mainBlock, noDrop());
         }
     }
 }

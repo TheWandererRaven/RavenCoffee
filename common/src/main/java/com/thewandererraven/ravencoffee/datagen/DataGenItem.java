@@ -61,9 +61,13 @@ public class DataGenItem {
         return this;
     }
 
-    public DataGenItem setBlockItemPlainModelFromBlock(Block block, String suffix) {
-        this.blockResourceLocation = ModelLocationUtils.getModelLocation(block, suffix);
+    public DataGenItem setBlockItemPlainModel(ResourceLocation resourceLocation) {
+        this.blockResourceLocation = resourceLocation;
         return this;
+    }
+
+    public DataGenItem setBlockItemPlainModelFromBlock(Block block, String suffix) {
+        return setBlockItemPlainModel(ModelLocationUtils.getModelLocation(block, suffix));
     }
 
     public DataGenItem setBlockItemPlainModelFromBlock(String suffix) {

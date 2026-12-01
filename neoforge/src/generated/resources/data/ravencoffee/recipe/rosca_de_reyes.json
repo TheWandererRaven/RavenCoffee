@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": "minecraft:apple",
+    "b": "minecraft:sweet_berries",
+    "c": "minecraft:cactus",
+    "g": "minecraft:glow_berries",
+    "p": "minecraft:bread",
+    "s": "minecraft:sugar"
+  },
+  "pattern": [
+    "gab",
+    "scs",
+    "ppp"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ravencoffee:rosca_de_reyes"
+  }
+}
