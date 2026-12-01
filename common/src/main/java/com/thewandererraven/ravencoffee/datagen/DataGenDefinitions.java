@@ -1,5 +1,6 @@
 package com.thewandererraven.ravencoffee.datagen;
 
+import com.thewandererraven.ravencoffee.Constants;
 import com.thewandererraven.ravencoffee.block.BlocksRegistry;
 import com.thewandererraven.ravencoffee.block.CoffeeTreeLeavesBlock;
 import com.thewandererraven.ravencoffee.item.GeneralItemsRegistry;
@@ -12,6 +13,7 @@ import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.*;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -110,6 +112,39 @@ public class DataGenDefinitions {
                 .unlockedBy("has_cocoa_beans",
                         inventoryTrigger(ItemPredicate.Builder.item()
                                 .of(items, Items.COCOA_BEANS).build()
+                        ))
+                .save(output);
+        ShapedRecipeBuilder.shaped(items, RecipeCategory.FOOD,
+                        GeneralItemsRegistry.ROSCA_DE_REYES.get()
+                )
+                .pattern("gab")
+                .pattern("scs")
+                .pattern("ppp")
+                .define('g', Items.GLOW_BERRIES)
+                .define('a', Items.APPLE)
+                .define('b', Items.SWEET_BERRIES)
+                .define('s', Items.SUGAR)
+                .define('c', Items.CACTUS)
+                .define('p', Items.BREAD)
+                .unlockedBy("has_fruit",
+                        inventoryTrigger(ItemPredicate.Builder.item()
+                                .of(items, Items.GLOW_BERRIES, Items.APPLE, Items.SWEET_BERRIES).build()
+                        ))
+                .save(output);
+        ShapedRecipeBuilder.shaped(items, RecipeCategory.FOOD,
+                        GeneralItemsRegistry.TIRAMISU.get()
+                )
+                .pattern("cbc")
+                .pattern("sms")
+                .pattern("ppp")
+                .define('c', GeneralItemsRegistry.GROUND_COFFEE.get())
+                .define('b', Items.COCOA_BEANS)
+                .define('m', Items.MILK_BUCKET)
+                .define('s', Items.SUGAR)
+                .define('p', Items.BREAD)
+                .unlockedBy("has_fruit",
+                        inventoryTrigger(ItemPredicate.Builder.item()
+                                .of(items, GeneralItemsRegistry.GROUND_COFFEE.get(), Items.COCOA_BEANS).build()
                         ))
                 .save(output);
         // ###### SANDWICH
@@ -399,6 +434,20 @@ public class DataGenDefinitions {
         BLOCKS.add(new DataGenBlock(BlocksRegistry.COFFEE_TREE_TRUNK.get())
                 .setBlockModelGenerationType(DataGenBlock.BlockModelGenTypes.IGNORE)
                 .withSingleItemLootTable(GeneralItemsRegistry.COFFEE_CHERRIES.get())
+        );
+        BLOCKS.add(new DataGenBlock(BlocksRegistry.ROSCA_DE_REYES.get())
+                .setBlockModelGenerationType(DataGenBlock.BlockModelGenTypes.IGNORE)
+        );
+        ITEMS.add(new DataGenItem(GeneralItemsRegistry.ROSCA_DE_REYES.get())
+                .setItemModelGenerationType(DataGenItem.ItemModelGenTypes.BLOCK)
+                .setBlockItemPlainModel(ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "item/%s".formatted(GeneralItemsRegistry._rosca_de_reyes_id)))
+        );
+        BLOCKS.add(new DataGenBlock(BlocksRegistry.TIRAMISU.get())
+                .setBlockModelGenerationType(DataGenBlock.BlockModelGenTypes.IGNORE)
+        );
+        ITEMS.add(new DataGenItem(GeneralItemsRegistry.TIRAMISU.get())
+                .setItemModelGenerationType(DataGenItem.ItemModelGenTypes.BLOCK)
+                .setBlockItemPlainModel(ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "item/%s".formatted(GeneralItemsRegistry._tiramisu_id)))
         );
     }
 }
