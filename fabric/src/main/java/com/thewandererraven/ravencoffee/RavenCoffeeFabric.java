@@ -29,7 +29,7 @@ public class RavenCoffeeFabric implements ModInitializer {
         Constants.LOG.info("Hello Fabric world!");
         RavenCoffeeCommon.init();
         BiomeModifications.addFeature(
-                BiomeSelectors.tag(BiomeTags.IS_SAVANNA).and(BiomeSelectors.includeByKey(Biomes.SPARSE_JUNGLE)).and(BiomeSelectors.includeByKey(Biomes.BAMBOO_JUNGLE)),
+                BiomeSelectors.tag(BiomeTags.IS_SAVANNA).or(BiomeSelectors.includeByKey(Biomes.SPARSE_JUNGLE)).or(BiomeSelectors.includeByKey(Biomes.BAMBOO_JUNGLE)),
                 GenerationStep.Decoration.VEGETAL_DECORATION,
                 RavenCoffeeWorldPlacedFeatures.COFFEE_TREE_REGULAR_BIOME_PATCH
         );
