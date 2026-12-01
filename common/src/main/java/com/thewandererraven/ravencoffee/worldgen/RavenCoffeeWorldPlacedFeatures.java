@@ -31,9 +31,9 @@ public class RavenCoffeeWorldPlacedFeatures {
         List<PlacementModifier> coffeeTreeRegularBiomePatchModifiers = List.of(
                 PlacementUtils.countExtra(2, 0.1F, 2),
                 RarityFilter.onAverageOnceEvery(250),
-                BiomeFilter.biome(),
                 InSquarePlacement.spread(),
-                PlacementUtils.HEIGHTMAP_WORLD_SURFACE
+                PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
+                BiomeFilter.biome()
         );
         context.register(
                 COFFEE_TREE_REGULAR_BIOME_PATCH,
@@ -46,9 +46,9 @@ public class RavenCoffeeWorldPlacedFeatures {
         List<PlacementModifier> coffeeTreeDenseBiomePatchModifiers = List.of(
                 PlacementUtils.countExtra(10, 0.5F, 5),
                 RarityFilter.onAverageOnceEvery(150),
-                BiomeFilter.biome(),
                 InSquarePlacement.spread(),
-                PlacementUtils.HEIGHTMAP_WORLD_SURFACE
+                PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
+                BiomeFilter.biome()
         );
         context.register(
                 COFFEE_TREE_DENSE_BIOME_PATCH,
