@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "b": "minecraft:cocoa_beans",
+    "c": "ravencoffee:ground_coffee",
+    "m": "minecraft:milk_bucket",
+    "p": "minecraft:bread",
+    "s": "minecraft:sugar"
+  },
+  "pattern": [
+    "cbc",
+    "sms",
+    "ppp"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ravencoffee:tiramisu"
+  }
+}
