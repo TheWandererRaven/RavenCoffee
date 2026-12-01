@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_fruit": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ravencoffee:ground_coffee",
+              "minecraft:cocoa_beans"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ravencoffee:tiramisu"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_fruit"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ravencoffee:tiramisu"
+    ]
+  }
+}
