@@ -11,15 +11,15 @@ import net.minecraft.world.item.crafting.*;
 public class CoffeeGrindingRecipeSerializer implements RecipeSerializer<CoffeeGrindingRecipe> {
 
     public static final MapCodec<CoffeeGrindingRecipe> CODEC = RecordCodecBuilder.mapCodec(ints -> ints.group(
-            Ingredient.CODEC.listOf().fieldOf("ingredients").forGetter(CoffeeGrindingRecipe::getInputs),
-            ItemStack.CODEC.fieldOf("result").forGetter(CoffeeGrindingRecipe::getOutput)
+            Ingredient.CODEC.listOf().fieldOf("ingredients").forGetter(CoffeeGrindingRecipe::getIngredients),
+            ItemStack.CODEC.fieldOf("result").forGetter(CoffeeGrindingRecipe::getResult)
             ).apply(ints, CoffeeGrindingRecipe::new)
     );
 
     public static final StreamCodec<RegistryFriendlyByteBuf, CoffeeGrindingRecipe> STREAM_CODEC =
             StreamCodec.composite(
-                    Ingredient.CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.list()), CoffeeGrindingRecipe::getInputs,
-                    ItemStack.STREAM_CODEC, CoffeeGrindingRecipe::getOutput,
+                    Ingredient.CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.list()), CoffeeGrindingRecipe::getIngredients,
+                    ItemStack.STREAM_CODEC, CoffeeGrindingRecipe::getResult,
                     CoffeeGrindingRecipe::new
             );
 

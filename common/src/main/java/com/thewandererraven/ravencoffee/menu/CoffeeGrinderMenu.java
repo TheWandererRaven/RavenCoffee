@@ -1,136 +1,105 @@
 package com.thewandererraven.ravencoffee.menu;
 
+import com.thewandererraven.ravencoffee.menu.slots.CoffeeGrinderResultSlot;
 import com.thewandererraven.ravencoffee.recipe.CoffeeGrindingRecipe;
+import com.thewandererraven.ravencoffee.recipe.CoffeeGrindingRecipeInput;
 import com.thewandererraven.ravencoffee.recipe.RecipesRegistry;
-import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
-import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.*;
-import net.minecraft.world.level.Level;
 
-import java.util.Collection;
 import java.util.Optional;
 
 public class CoffeeGrinderMenu extends AbstractContainerMenu {
-    private final CoffeeGrinderIngredientsContainer ingredientsContainer = new CoffeeGrinderIngredientsContainer(this);
-    private final CoffeeGrinderResultContainer resultContainer = new CoffeeGrinderResultContainer(this);
-    private final Player player;
+    public static final int INGREDIENT_SLOTS_COUNT = 2;
 
-    private final int INPUT_SLOT_INDEX = 0;
-    private final int OUTPUT_SLOT_INDEX = 2;
-    private final int GRINDER_SLOTS_COUNT = 3;
-
-    private final int PLAYER_INV_START_INDEX = GRINDER_SLOTS_COUNT;
-    private final int PLAYER_HOTBAR_START_INDEX = GRINDER_SLOTS_COUNT + 27;
-    private final int PLAYER_HOTBAR_END_INDEX = PLAYER_HOTBAR_START_INDEX + 9;
-
-    // ########################### POSITIONS ###########################
-
-    public static final int PLAYER_HOTBAR_XPOS = 8;
-    public static final int PLAYER_HOTBAR_YPOS = 142;
-    public static final int PLAYER_INVENTORY_XPOS = 8;
-    public static final int PLAYER_INVENTORY_YPOS = 84;
-
-    public static final int OUTPUT_SLOT_POS_X = 116;
-    public static final int OUTPUT_SLOT_POS_Y = 35;
-
-    public static final int INPUT_SLOT_POS_X = 56;
-    public static final int INPUT_SLOT_Y_SPACING = 19;
-    public static final int INPUT_SLOT_POS_Y = 25;
-
-    public static final int SLOT_X_SPACING = 18;
-    public static final int SLOT_Y_SPACING = 18;
+    private final SimpleContainer resultContainer = new SimpleContainer(1);
+    private final SimpleContainer ingredientsContainer = new SimpleContainer(INGREDIENT_SLOTS_COUNT);
+    private Player player;
+    private CoffeeGrindingRecipe currentRecipe;
 
     public CoffeeGrinderMenu(int syncId, Inventory playerInventory) {
         super(MenusRegistry.COFFEE_GRINDER.get(), syncId);
         this.player = playerInventory.player;
-        //this.ingredientsContainer.addListener(this::slotsChanged);
+        this.currentRecipe = null;
 
-        // Add the tile input containers to the gui
-        for(int i = 0; i < 2; i++)
-            addSlot(new Slot(this.ingredientsContainer, i, INPUT_SLOT_POS_X,  INPUT_SLOT_POS_Y + (i * INPUT_SLOT_Y_SPACING)));
+        addSlot(new CoffeeGrinderResultSlot(this.resultContainer, 0, RESULT_SLOT_POS_X, RESULT_SLOT_POS_Y, this));
 
-        // Add the tile output containers to the gui
-        addSlot(new Slot(this.resultContainer, OUTPUT_SLOT_INDEX, OUTPUT_SLOT_POS_X,  OUTPUT_SLOT_POS_Y) {
-            @Override
-            public boolean mayPlace(ItemStack stack) {
-                return false;
-            }
-        });
+        for(int i = 0; i < INGREDIENT_SLOTS_COUNT; i++)
+            addSlot(new Slot(
+                    this.ingredientsContainer,
+                    i,
+                    INGREDIENT_SLOT_POS_X,
+                    INGREDIENT_SLOT_POS_Y + ((INGREDIENT_SLOT_Y_SPACING + INGREDIENT_SLOT_HEIGHT) * i)
+                    )
+            );
 
-        // TODO: implement addStandardInventorySlots from AbstractContainerMenu to align this to the OG code
-
-        // Add the rest of the players inventory to the gui
-        for (int y = 0; y < 3; y++) {
-            for (int x = 0; x < 9; x++) {
-                int slotNumber = (9 * (y + 1)) + x;
-                int xpos = PLAYER_INVENTORY_XPOS + x * SLOT_X_SPACING;
-                int ypos = PLAYER_INVENTORY_YPOS + y * SLOT_Y_SPACING;
-                addSlot(new Slot(playerInventory, slotNumber,  xpos, ypos));
-            }
-        }
-
-        // Add the players hotbar to the gui - the [xpos, ypos] location of each item
-        for (int x = 0; x < 9; x++) {
-            addSlot(new Slot(playerInventory, x, PLAYER_HOTBAR_XPOS + SLOT_X_SPACING * x, PLAYER_HOTBAR_YPOS));
-        }
+        addStandardInventorySlots(playerInventory, PLAYER_INVENTORY_XPOS, PLAYER_INVENTORY_YPOS);
+        this.ingredientsContainer.addListener(this::slotsChanged);
     }
 
     @Override
-    public ItemStack quickMoveStack(Player player, int index) {
-        ItemStack itemstack = ItemStack.EMPTY;
-        Slot slot = this.slots.get(index);
-        if (slot.hasItem()) {
-            ItemStack itemstack1 = slot.getItem();
-            itemstack = itemstack1.copy();
-            // If selected item is in output...
-            if (index == OUTPUT_SLOT_INDEX) {
-                // ...move to rightmost hotbar slot...
-                if (!this.moveItemStackTo(itemstack1, PLAYER_HOTBAR_START_INDEX, PLAYER_HOTBAR_END_INDEX, true))
-                    return ItemStack.EMPTY;
-                slot.onQuickCraft(itemstack1, itemstack);
-            }
-            // If selected item is in vanilla slots...
-            else if (index >= PLAYER_INV_START_INDEX && index < PLAYER_HOTBAR_END_INDEX) {
-                // ...move to input slots...
-                if (!this.moveItemStackTo(itemstack1, INPUT_SLOT_INDEX, OUTPUT_SLOT_INDEX, false))
-                    // ...if input slots are full, and if selected slot is from player inventory
-                    if(index < PLAYER_HOTBAR_START_INDEX) {
-                        // ...move to hotbar...
-                        if (!this.moveItemStackTo(itemstack1, PLAYER_HOTBAR_START_INDEX, PLAYER_HOTBAR_END_INDEX, false)) {
-                            return ItemStack.EMPTY;
-                        }
-                    }
-                    // ...otherwise, selected slot is from hotbar so, move to inventory
-                    else if (!this.moveItemStackTo(itemstack1, PLAYER_INV_START_INDEX, PLAYER_HOTBAR_START_INDEX, false))
-                        return ItemStack.EMPTY;
-            }
-            // If selected item is in input slots...
-            // ...move to Player vanilla slots (first to player inventory, then to hotbar)
-            else if (!this.moveItemStackTo(itemstack1, PLAYER_INV_START_INDEX, PLAYER_HOTBAR_END_INDEX, false))
+    public ItemStack quickMoveStack(Player player, int originSlotIndex) {
+        if(this.slots.get(originSlotIndex).getItem().isEmpty())
+            return ItemStack.EMPTY;
+
+        boolean movedSuccessfully = true;
+
+        ItemStack stackToMove = this.slots.get(originSlotIndex).getItem();
+
+        // ------------------------------------------------------ from the RESULT SLOT
+        if(originSlotIndex == RESULT_SLOT_START_INDEX) {
+            if (player.level().isClientSide() || this.currentRecipe == null)
                 return ItemStack.EMPTY;
-
-            if (itemstack1.isEmpty()) {
-                slot.safeInsert(ItemStack.EMPTY);
-            } else {
-                slot.setChanged();
-            }
-
-            if (itemstack1.getCount() == itemstack.getCount()) {
-                return ItemStack.EMPTY;
-            }
-
-            ItemStack itemstack2 = slot.getItem();
-            slot.onTake(player, itemstack1);
-            if (index == OUTPUT_SLOT_INDEX)
-                player.drop(itemstack2, false);
+            //int countToMove = this.calculateMaxCraftableCount();
+            ItemStack resultStack = stackToMove.copy();
+            if(!this.moveItemStackTo(resultStack, PLAYER_HOTBAR_START_INDEX, PLAYER_HOTBAR_END_INDEX, true))
+                if(!this.moveItemStackTo(resultStack, PLAYER_INV_START_INDEX, PLAYER_HOTBAR_START_INDEX, true))
+                    movedSuccessfully = false;
+            if(movedSuccessfully)
+                consumeIngredients(1);
+        }
+        // ------------------------------------------------------ from any CRAFTING SLOTS
+        else if(originSlotIndex < PLAYER_INV_START_INDEX) {
+            if(!this.moveItemStackTo(stackToMove, PLAYER_INV_START_INDEX, PLAYER_HOTBAR_START_INDEX, false))
+                if(!this.moveItemStackTo(stackToMove, PLAYER_HOTBAR_START_INDEX, PLAYER_HOTBAR_END_INDEX, false))
+                    movedSuccessfully = false;
+        }
+        // ------------------------------------------------------ from PLAYER INVENTORY
+        else {
+            if (!this.moveItemStackTo(stackToMove, INGREDIENTS_SLOTS_START_INDEX, PLAYER_INV_START_INDEX, false))
+                if (originSlotIndex < PLAYER_HOTBAR_START_INDEX) { // Aka: it's in the player inventory (not hotbar)
+                    if (!this.moveItemStackTo(stackToMove, PLAYER_HOTBAR_START_INDEX, PLAYER_HOTBAR_END_INDEX, false))
+                        movedSuccessfully = false;
+                } else { // the only remaining slots are the ones from the hotbar
+                    if (!this.moveItemStackTo(stackToMove, PLAYER_INV_START_INDEX, PLAYER_HOTBAR_START_INDEX, false))
+                        movedSuccessfully = false;
+                }
         }
 
-        return itemstack;
+        if(movedSuccessfully) {
+            this.updateResultSlot();
+            return stackToMove;
+        } else {
+            return ItemStack.EMPTY;
+        }
+    }
+
+    private int calculateMaxCraftableCount() {
+        int minStackSize = 64;
+        for (ItemStack ingStack : this.ingredientsContainer) {
+            if(ingStack.isEmpty())
+                continue;
+            if(ingStack.getCount() < minStackSize)
+                minStackSize = ingStack.getCount();
+        }
+        return (minStackSize * (this.currentRecipe != null ? this.currentRecipe.getResult().getCount() : 1));
     }
 
     @Override
@@ -144,57 +113,66 @@ public class CoffeeGrinderMenu extends AbstractContainerMenu {
         if (!player.level().isClientSide()) {
             this.clearContainer(player, this.ingredientsContainer);
         }
-        //this.ingredientsContainer.removeListener(this::slotsChanged);
     }
 
     @Override
     public void slotsChanged(Container container) {
-        //super.slotsChanged(container);
-        if(container == this.ingredientsContainer)
-            this.ingredientsSlotsChanged();
+        this.updateResultSlot();
     }
 
-    public void craftedOutput(int craftedCount) {
-        for(int i = 0; i < this.ingredientsContainer.size(); i++) {
-            if(!this.ingredientsContainer.getItem(i).isEmpty()) {
-                this.ingredientsContainer.getItem(i).shrink(craftedCount);
-                if(this.ingredientsContainer.getItem(i).getCount() <= 0)
-                    this.ingredientsContainer.setItem(i, ItemStack.EMPTY);
-//                else
-//                    this.ingredientsSlotsChanged();
-            }
-        }
-    }
-
-    private void updateRecipe() {
-        
-    }
-
-    private void ingredientsSlotsChanged() {
-        Level level = player.level();
-        if(!level.isClientSide) {
-            ServerPlayer serverplayer = (ServerPlayer) player;
-            ItemStack itemstack = ItemStack.EMPTY;
-
-            RecipeHolder<?> foundRecipe = null;
-            if(this.resultContainer.getRecipeUsed() == null) {
-                Optional<RecipeHolder<CoffeeGrindingRecipe>> optional = level.getServer().getRecipeManager().getRecipeFor(RecipesRegistry.COFFEE_GRINDING.get(), this.ingredientsContainer, level);
-                if(optional.isPresent())
-                    foundRecipe = optional.orElse(null);
-            }
-
-            if(foundRecipe == null)
-                this.resultContainer.setRecipeUsed(null);
-            else if (this.resultContainer.setRecipeUsed(serverplayer, foundRecipe)) {
-                ItemStack itemstack1 = ((CoffeeGrindingRecipe) foundRecipe.value()).assemble(this.ingredientsContainer, level.registryAccess());
-                if (itemstack1.isItemEnabled(level.enabledFeatures())) {
-                    itemstack = itemstack1;
+    public void updateResultSlot() {
+        if(player.level() instanceof ServerLevel serverLevel) {
+            ItemStack resultStack = ItemStack.EMPTY;
+            if(!this.ingredientsContainer.isEmpty()) {
+                CoffeeGrindingRecipeInput recipeInput = new CoffeeGrindingRecipeInput(this.ingredientsContainer.getItems());
+                Optional<RecipeHolder<CoffeeGrindingRecipe>> optional = serverLevel.recipeAccess().getRecipeFor(RecipesRegistry.COFFEE_GRINDING.get(), recipeInput, serverLevel);
+                if(optional.isPresent()) {
+                    this.currentRecipe = optional.get().value();
+                    resultStack = this.currentRecipe.assemble(recipeInput, serverLevel.registryAccess());
+                } else {
+                    this.currentRecipe = null;
                 }
             }
-            this.resultContainer.setItem(0, itemstack);
-            setRemoteSlot(0, itemstack);
-            serverplayer.connection.send(new ClientboundContainerSetSlotPacket(containerId, incrementStateId(), 0, itemstack));
+            this.resultContainer.setItem(0, resultStack);
         }
     }
 
+    public void consumeIngredients(int count) {
+        //int realCount = (int) Math.floor((double) count / (this.currentRecipe != null ? this.currentRecipe.getResult().getCount() : 1));
+        for(int i = 0; i < this.ingredientsContainer.getContainerSize(); i++) {
+            ItemStack stack = this.ingredientsContainer.getItem(i);
+            if(stack.is(Items.MILK_BUCKET) || stack.is(Items.WATER_BUCKET)) {
+                this.ingredientsContainer.setItem(i, new ItemStack(Items.BUCKET));
+            } else if(!stack.isEmpty()) {
+                stack.shrink(count);
+            }
+        }
+        //this.updateResultSlot();
+    }
+
+    private static final int RESULT_SLOT_START_INDEX = 0;
+    private static final int INGREDIENTS_SLOTS_START_INDEX = 1;
+    private static final int GRINDER_SLOTS_COUNT = 3;
+
+    private static final int PLAYER_INV_START_INDEX = GRINDER_SLOTS_COUNT;
+    private static final int PLAYER_HOTBAR_START_INDEX = GRINDER_SLOTS_COUNT + 27;
+    private static final int PLAYER_HOTBAR_END_INDEX = PLAYER_HOTBAR_START_INDEX + 9;
+
+        // ########################### POSITIONS ###########################
+
+    private static final int PLAYER_HOTBAR_XPOS = 8;
+    private static final int PLAYER_HOTBAR_YPOS = 142;
+    private static final int PLAYER_INVENTORY_XPOS = 8;
+    private static final int PLAYER_INVENTORY_YPOS = 84;
+
+    private static final int RESULT_SLOT_POS_X = 116;
+    private static final int RESULT_SLOT_POS_Y = 35;
+
+    private static final int INGREDIENT_SLOT_POS_X = 56;
+    private static final int INGREDIENT_SLOT_Y_SPACING = 3;
+    private static final int INGREDIENT_SLOT_HEIGHT = 16;
+    private static final int INGREDIENT_SLOT_POS_Y = 25;
+
+    private static final int SLOT_X_SPACING = 18;
+    private static final int SLOT_Y_SPACING = 18;
 }

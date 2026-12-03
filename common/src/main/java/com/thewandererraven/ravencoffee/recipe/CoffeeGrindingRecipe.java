@@ -1,69 +1,84 @@
 package com.thewandererraven.ravencoffee.recipe;
 
-import com.thewandererraven.ravencoffee.menu.CoffeeGrinderIngredientsContainer;
+import it.unimi.dsi.fastutil.ints.IntArrayList;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
-public class CoffeeGrindingRecipe implements Recipe<CoffeeGrinderIngredientsContainer> {
+public class CoffeeGrindingRecipe implements Recipe<CoffeeGrindingRecipeInput> {
 
     private final List<Ingredient> ingredients;
-    private final ItemStack output;
+    private final ItemStack result;
 
-    public CoffeeGrindingRecipe(List<Ingredient> ingredients, ItemStack output) {
+    public CoffeeGrindingRecipe(List<Ingredient> ingredients, ItemStack result) {
         this.ingredients = ingredients;
-        this.output = output;
+        this.result = result;
     }
 
-    public List<Ingredient> getInputs() {
+    public List<Ingredient> getIngredients() {
         return ingredients;
     }
 
-    public ItemStack getOutput() {
-        return output;
+    public ItemStack getResult() {
+        return result;
     }
 
     @Override
-    public boolean matches(CoffeeGrinderIngredientsContainer inputContainer, Level level) {
-        int foundMatches = 0;
+    public boolean matches(CoffeeGrindingRecipeInput recipeInput, Level level) {
+        List<ItemStack> currentItems = recipeInput.ingredients().stream().filter(stack -> !stack.isEmpty()).toList();
+        IntArrayList matchedIngredients = new IntArrayList();
         for(Ingredient ingredient : this.ingredients) {
-            for(ItemStack stack : inputContainer.getItems()) {
-                if(ingredient.test(stack))
-                {
-                    foundMatches++;
+            if(matchedIngredients.size() >= this.ingredients.size())
+                return false;
+            boolean ingHasInput = false;
+            for(int i = 0; i < currentItems.size(); i++) {
+                if(matchedIngredients.contains(i))
+                    continue;
+                if(ingredient.test(currentItems.get(i))) {
+                    matchedIngredients.add(i);
+                    ingHasInput = true;
                     break;
                 }
             }
+            if(!ingHasInput)
+                return false;
         }
-        return foundMatches == ingredients.size();
+        return matchedIngredients.size() == currentItems.size();
     }
 
     @Override
-    public ItemStack assemble(CoffeeGrinderIngredientsContainer inputContainer, HolderLookup.Provider provider) {
-        return output.copy();
+    public ItemStack assemble(CoffeeGrindingRecipeInput coffeeGrindingRecipeInput, HolderLookup.Provider provider) {
+        return this.result.copy();
     }
 
     @Override
-    public RecipeSerializer<? extends Recipe<CoffeeGrinderIngredientsContainer>> getSerializer() {
+    public RecipeSerializer<? extends Recipe<CoffeeGrindingRecipeInput>> getSerializer() {
         return RecipesRegistry.COFFEE_GRINDING_SERIALIZER.get();
     }
 
     @Override
-    public RecipeType<? extends Recipe<CoffeeGrinderIngredientsContainer>> getType() {
+    public RecipeType<? extends Recipe<CoffeeGrindingRecipeInput>> getType() {
         return RecipesRegistry.COFFEE_GRINDING.get();
     }
 
     @Override
     public PlacementInfo placementInfo() {
-        return PlacementInfo.create(ingredients);
+        return PlacementInfo.NOT_PLACEABLE;
     }
 
     @Override
     public RecipeBookCategory recipeBookCategory() {
-        // TODO: I believe I can add this to the recipe jsons
-        return RecipeBookCategories.CRAFTING_MISC;
+        // TODO: Check later https://docs.neoforged.net/docs/resources/server/recipes/custom/#recipe-book-information
+        return null;
+    }
+
+    @Override
+    public boolean isSpecial() {
+        return true;
     }
 }
