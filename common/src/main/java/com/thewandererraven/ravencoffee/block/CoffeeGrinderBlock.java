@@ -60,10 +60,6 @@ public class CoffeeGrinderBlock extends HorizontalDirectionalBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (!level.isClientSide) {
-//            player.openMenu(new SimpleMenuProvider(
-//                    (syncId, inv, platerEntity) -> new CoffeeGrinderMenu(syncId, inv),
-//                    Component.translatable("item." + Constants.MOD_ID + "." + GeneralItemsRegistry._coffee_grinder_item_id)
-//            ));
             player.openMenu(this.getMenuProvider(state, level, pos));
         }
         return InteractionResult.SUCCESS;

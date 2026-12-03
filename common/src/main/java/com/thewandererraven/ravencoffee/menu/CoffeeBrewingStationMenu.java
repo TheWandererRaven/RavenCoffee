@@ -125,8 +125,7 @@ public class CoffeeBrewingStationMenu extends AbstractContainerMenu {
         }
     }
 
-    private int calculateMaxBrewableCount()
-    {
+    private int calculateMaxBrewableCount() {
         int minStackSize = 64;
         ItemStack mugStack = this.mugsContainer.getItem(0);
         if(mugStack.getCount() < minStackSize)
