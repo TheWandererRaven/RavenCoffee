@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_fruit": {
+    "has_cocoa_or_coffee": {
       "conditions": {
         "items": [
           {
@@ -24,7 +24,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_fruit"
+      "has_cocoa_or_coffee"
     ]
   ],
   "rewards": {

@@ -5,10 +5,10 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "minecraft:cooked_chicken",
-              "minecraft:bread"
-            ]
+            "items": "minecraft:cooked_chicken"
+          },
+          {
+            "items": "minecraft:bread"
           }
         ]
       },

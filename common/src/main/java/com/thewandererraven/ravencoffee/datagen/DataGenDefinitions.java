@@ -41,16 +41,34 @@ public class DataGenDefinitions {
         // #################################### GENERAL ITEMS
         // ################ COFFEE BEANS
         SimpleCookingRecipeBuilder.generic(
-                Ingredient.of(GeneralItemsRegistry.COFFEE_CHERRIES.get()),
-                RecipeCategory.FOOD,
-                GeneralItemsRegistry.ROASTED_COFFEE_BEANS.get(),
-                0.05f,
-                100,
-                RecipeSerializer.SMELTING_RECIPE, SmeltingRecipe::new
+                        Ingredient.of(GeneralItemsRegistry.COFFEE_CHERRIES.get()),
+                        RecipeCategory.FOOD,
+                        GeneralItemsRegistry.ROASTED_COFFEE_BEANS.get(),
+                        0.05f,
+                        100,
+                        RecipeSerializer.SMELTING_RECIPE, SmeltingRecipe::new
                 )
                 .unlockedBy("has_coffee_cherries",
-                        inventoryTrigger(ItemPredicate.Builder.item()
-                                .of(items, GeneralItemsRegistry.COFFEE_CHERRIES.get()).build()
+                        inventoryTrigger(
+                                ItemPredicate.Builder.item()
+                                        .of(items, GeneralItemsRegistry.COFFEE_CHERRIES.get())
+                                        .build()
+                        ))
+                .save(output);
+        // ################ COFFEE MUG
+        ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC,
+                        GeneralItemsRegistry.COFFEE_MUG.get(),
+                3
+                )
+                .pattern("bwb")
+                .pattern(" b ")
+                .define('b', Items.BRICK)
+                .define('w', Items.WHITE_DYE)
+                .unlockedBy("has_coffee",
+                        inventoryTrigger(
+                                ItemPredicate.Builder.item()
+                                        .of(items, GeneralItemsRegistry.GROUND_COFFEE.get(), GeneralItemsRegistry.GROUND_MAGMA_COFFEE.get())
+                                        .build()
                         ))
                 .save(output);
         // ###### COFFEE GRINDER
@@ -64,7 +82,8 @@ public class DataGenDefinitions {
                 .define('f', Items.FLINT)
                 .define('p', ItemTags.PLANKS)
                 .unlockedBy("has_iron_and_flint",
-                        inventoryTrigger(ItemPredicate.Builder.item()
+                        inventoryTrigger(
+                                ItemPredicate.Builder.item()
                                         .of(items, Items.IRON_INGOT, Items.FLINT)
                                         .build(),
                                 ItemPredicate.Builder.item()
@@ -73,33 +92,36 @@ public class DataGenDefinitions {
                         ))
                 .save(output);
         // ###### COFFEE MACHINE
-        ShapedRecipeBuilder.shaped(items, RecipeCategory.FOOD,
-                        GeneralItemsRegistry.COFFEE_MACHINE_ITEM.get()
-                )
-                .pattern("igi")
-                .pattern("gwg")
-                .pattern("iri")
-                .define('i', Items.IRON_INGOT)
-                .define('g', Items.GLASS_PANE)
-                .define('w', Items.WATER_BUCKET)
-                .define('r', Items.REDSTONE)
-                .unlockedBy("has_redstone_and_coffee",
-                        inventoryTrigger(ItemPredicate.Builder.item()
-                                        .of(items, Items.REDSTONE, Items.IRON_INGOT)
-                                        .build(),
-                                ItemPredicate.Builder.item()
-                                        .of(items, GeneralItemsRegistry.GROUND_COFFEE.get())
-                                        .build()
-                        ))
-                .save(output);
+//        ShapedRecipeBuilder.shaped(items, RecipeCategory.FOOD,
+//                        GeneralItemsRegistry.COFFEE_MACHINE_ITEM.get()
+//                )
+//                .pattern("igi")
+//                .pattern("gwg")
+//                .pattern("iri")
+//                .define('i', Items.IRON_INGOT)
+//                .define('g', Items.GLASS_PANE)
+//                .define('w', Items.WATER_BUCKET)
+//                .define('r', Items.REDSTONE)
+//                .unlockedBy("has_redstone_and_coffee",
+//                        inventoryTrigger(
+//                                ItemPredicate.Builder.item()
+//                                        .of(items, Items.REDSTONE, Items.IRON_INGOT)
+//                                        .build(),
+//                                ItemPredicate.Builder.item()
+//                                        .of(items, GeneralItemsRegistry.GROUND_COFFEE.get())
+//                                        .build()
+//                        ))
+//                .save(output);
         // ################ FOOD
         // ###### BROWNIE
         ShapelessRecipeBuilder.shapeless(items, RecipeCategory.FOOD, GeneralItemsRegistry.BROWNIE.get(), 1)
                 .requires(Items.WHEAT, 2)
                 .requires(Items.COCOA_BEANS, 2)
                 .unlockedBy("has_cocoa_beans",
-                        inventoryTrigger(ItemPredicate.Builder.item()
-                                .of(items, Items.COCOA_BEANS).build()
+                        inventoryTrigger(
+                                ItemPredicate.Builder.item()
+                                        .of(items, Items.COCOA_BEANS)
+                                        .build()
                         ))
                 .save(output);
         ShapedRecipeBuilder.shaped(items, RecipeCategory.FOOD,
@@ -110,8 +132,10 @@ public class DataGenDefinitions {
                 .pattern("bbb")
                 .define('b', GeneralItemsRegistry.BROWNIE.get())
                 .unlockedBy("has_cocoa_beans",
-                        inventoryTrigger(ItemPredicate.Builder.item()
-                                .of(items, Items.COCOA_BEANS).build()
+                        inventoryTrigger(
+                                ItemPredicate.Builder.item()
+                                        .of(items, Items.COCOA_BEANS)
+                                        .build()
                         ))
                 .save(output);
         ShapedRecipeBuilder.shaped(items, RecipeCategory.FOOD,
@@ -126,9 +150,13 @@ public class DataGenDefinitions {
                 .define('s', Items.SUGAR)
                 .define('c', Items.CACTUS)
                 .define('p', Items.BREAD)
-                .unlockedBy("has_fruit",
-                        inventoryTrigger(ItemPredicate.Builder.item()
-                                .of(items, Items.GLOW_BERRIES, Items.APPLE, Items.SWEET_BERRIES).build()
+                .unlockedBy("has_fruit_and_bread",
+                        inventoryTrigger(
+                                ItemPredicate.Builder.item()
+                                        .of(items, Items.GLOW_BERRIES, Items.APPLE, Items.SWEET_BERRIES).build(),
+                                ItemPredicate.Builder.item()
+                                        .of(items, Items.BREAD)
+                                        .build()
                         ))
                 .save(output);
         ShapedRecipeBuilder.shaped(items, RecipeCategory.FOOD,
@@ -142,9 +170,11 @@ public class DataGenDefinitions {
                 .define('m', Items.MILK_BUCKET)
                 .define('s', Items.SUGAR)
                 .define('p', Items.BREAD)
-                .unlockedBy("has_fruit",
-                        inventoryTrigger(ItemPredicate.Builder.item()
-                                .of(items, GeneralItemsRegistry.GROUND_COFFEE.get(), Items.COCOA_BEANS).build()
+                .unlockedBy("has_cocoa_or_coffee",
+                        inventoryTrigger(
+                                ItemPredicate.Builder.item()
+                                        .of(items, GeneralItemsRegistry.GROUND_COFFEE.get(), Items.COCOA_BEANS)
+                                        .build()
                         ))
                 .save(output);
         // ###### SANDWICH
@@ -152,27 +182,39 @@ public class DataGenDefinitions {
                 .requires(Items.BREAD, 1)
                 .requires(Items.COOKED_CHICKEN, 1)
                 .unlockedBy("has_bread_and_chicken",
-                        inventoryTrigger(ItemPredicate.Builder.item()
-                                .of(items, Items.COOKED_CHICKEN, Items.BREAD)
-                                .build()
+                        inventoryTrigger(
+                                ItemPredicate.Builder.item()
+                                        .of(items, Items.COOKED_CHICKEN)
+                                        .build(),
+                                ItemPredicate.Builder.item()
+                                        .of(items, Items.BREAD)
+                                        .build()
                         ))
                 .save(output);
         ShapelessRecipeBuilder.shapeless(items, RecipeCategory.FOOD, GeneralItemsRegistry.HAM_SANDWICH.get(), 1)
                 .requires(Items.BREAD, 1)
                 .requires(Items.PORKCHOP, 1)
                 .unlockedBy("has_bread_and_porkchop",
-                        inventoryTrigger(ItemPredicate.Builder.item()
-                                .of(items, Items.PORKCHOP, Items.BREAD)
-                                .build()
+                        inventoryTrigger(
+                                ItemPredicate.Builder.item()
+                                        .of(items, Items.PORKCHOP)
+                                        .build(),
+                                ItemPredicate.Builder.item()
+                                        .of(items, Items.BREAD)
+                                        .build()
                         ))
                 .save(output);
         ShapelessRecipeBuilder.shapeless(items, RecipeCategory.FOOD, GeneralItemsRegistry.BEEF_SANDWICH.get(), 1)
                 .requires(Items.BREAD, 1)
                 .requires(Items.COOKED_BEEF, 1)
                 .unlockedBy("has_bread_and_beef",
-                        inventoryTrigger(ItemPredicate.Builder.item()
-                                .of(items, Items.COOKED_BEEF, Items.BREAD)
-                                .build()
+                        inventoryTrigger(
+                                ItemPredicate.Builder.item()
+                                        .of(items, Items.COOKED_BEEF)
+                                        .build(),
+                                ItemPredicate.Builder.item()
+                                        .of(items, Items.BREAD)
+                                        .build()
                         ))
                 .save(output);
         // ###### CROISSANT
@@ -183,36 +225,49 @@ public class DataGenDefinitions {
                 .pattern("w w")
                 .define('w', Items.WHEAT)
                 .unlockedBy("has_wheat",
-                        inventoryTrigger(ItemPredicate.Builder.item()
-                                .of(items, Items.WHEAT)
-                                .build()
+                        inventoryTrigger(
+                                ItemPredicate.Builder.item()
+                                    .of(items, Items.WHEAT)
+                                    .build()
                         ))
                 .save(output);
         ShapelessRecipeBuilder.shapeless(items, RecipeCategory.FOOD, GeneralItemsRegistry.CHICKEN_CROISSANT.get(), 1)
                 .requires(GeneralItemsRegistry.CROISSANT.get(), 1)
                 .requires(Items.COOKED_CHICKEN, 1)
                 .unlockedBy("has_croissant_and_chicken",
-                        inventoryTrigger(ItemPredicate.Builder.item()
-                                .of(items, Items.COOKED_CHICKEN, GeneralItemsRegistry.CROISSANT.get())
-                                .build()
+                        inventoryTrigger(
+                                ItemPredicate.Builder.item()
+                                        .of(items, Items.COOKED_CHICKEN)
+                                        .build(),
+                                ItemPredicate.Builder.item()
+                                        .of(items, GeneralItemsRegistry.CROISSANT.get())
+                                        .build()
                         ))
                 .save(output);
         ShapelessRecipeBuilder.shapeless(items, RecipeCategory.FOOD, GeneralItemsRegistry.HAM_CROISSANT.get(), 1)
                 .requires(GeneralItemsRegistry.CROISSANT.get(), 1)
                 .requires(Items.PORKCHOP, 1)
                 .unlockedBy("has_croissant_and_porkchop",
-                        inventoryTrigger(ItemPredicate.Builder.item()
-                                .of(items, Items.PORKCHOP, GeneralItemsRegistry.CROISSANT.get())
-                                .build()
+                        inventoryTrigger(
+                                ItemPredicate.Builder.item()
+                                        .of(items, Items.PORKCHOP)
+                                        .build(),
+                                ItemPredicate.Builder.item()
+                                        .of(items, GeneralItemsRegistry.CROISSANT.get())
+                                        .build()
                         ))
                 .save(output);
         ShapelessRecipeBuilder.shapeless(items, RecipeCategory.FOOD, GeneralItemsRegistry.BEEF_CROISSANT.get(), 1)
                 .requires(GeneralItemsRegistry.CROISSANT.get(), 1)
                 .requires(Items.COOKED_BEEF, 1)
                 .unlockedBy("has_croissant_and_beef",
-                        inventoryTrigger(ItemPredicate.Builder.item()
-                                .of(items, Items.COOKED_BEEF, GeneralItemsRegistry.CROISSANT.get())
-                                .build()
+                        inventoryTrigger(
+                                ItemPredicate.Builder.item()
+                                        .of(items, Items.COOKED_BEEF)
+                                        .build(),
+                                ItemPredicate.Builder.item()
+                                        .of(items, GeneralItemsRegistry.CROISSANT.get())
+                                        .build()
                         ))
                 .save(output);
         // ###### BAGEL
@@ -224,36 +279,49 @@ public class DataGenDefinitions {
                 .pattern(" w ")
                 .define('w', Items.WHEAT)
                 .unlockedBy("has_wheat",
-                        inventoryTrigger(ItemPredicate.Builder.item()
-                                .of(items, Items.WHEAT)
-                                .build()
+                        inventoryTrigger(
+                                ItemPredicate.Builder.item()
+                                        .of(items, Items.WHEAT)
+                                        .build()
                         ))
                 .save(output);
         ShapelessRecipeBuilder.shapeless(items, RecipeCategory.FOOD, GeneralItemsRegistry.CHICKEN_BAGEL.get(), 1)
                 .requires(GeneralItemsRegistry.BAGEL.get(), 1)
                 .requires(Items.COOKED_CHICKEN, 1)
                 .unlockedBy("has_bagel_and_chicken",
-                        inventoryTrigger(ItemPredicate.Builder.item()
-                                .of(items, Items.COOKED_CHICKEN, GeneralItemsRegistry.BAGEL.get())
-                                .build()
+                        inventoryTrigger(
+                                ItemPredicate.Builder.item()
+                                        .of(items, Items.COOKED_CHICKEN)
+                                        .build(),
+                                ItemPredicate.Builder.item()
+                                        .of(items, GeneralItemsRegistry.BAGEL.get())
+                                        .build()
                         ))
                 .save(output);
         ShapelessRecipeBuilder.shapeless(items, RecipeCategory.FOOD, GeneralItemsRegistry.HAM_BAGEL.get(), 1)
                 .requires(GeneralItemsRegistry.BAGEL.get(), 1)
                 .requires(Items.PORKCHOP, 1)
                 .unlockedBy("has_bagel_and_porkchop",
-                        inventoryTrigger(ItemPredicate.Builder.item()
-                                .of(items, Items.PORKCHOP, GeneralItemsRegistry.BAGEL.get())
-                                .build()
+                        inventoryTrigger(
+                                ItemPredicate.Builder.item()
+                                        .of(items, Items.PORKCHOP)
+                                        .build(),
+                                ItemPredicate.Builder.item()
+                                        .of(items, GeneralItemsRegistry.BAGEL.get())
+                                        .build()
                         ))
                 .save(output);
         ShapelessRecipeBuilder.shapeless(items, RecipeCategory.FOOD, GeneralItemsRegistry.BEEF_BAGEL.get(), 1)
                 .requires(GeneralItemsRegistry.BAGEL.get(), 1)
                 .requires(Items.COOKED_BEEF, 1)
                 .unlockedBy("has_bagel_and_beef",
-                        inventoryTrigger(ItemPredicate.Builder.item()
-                                .of(items, Items.COOKED_BEEF, GeneralItemsRegistry.BAGEL.get())
-                                .build()
+                        inventoryTrigger(
+                                ItemPredicate.Builder.item()
+                                        .of(items, Items.COOKED_BEEF)
+                                        .build(),
+                                ItemPredicate.Builder.item()
+                                        .of(items, GeneralItemsRegistry.BAGEL.get())
+                                        .build()
                         ))
                 .save(output);
         // ###### ECLAIR
@@ -266,10 +334,11 @@ public class DataGenDefinitions {
                 .define('c', Items.COCOA_BEANS)
                 .define('r', GeneralItemsRegistry.GROUND_COFFEE.get())
                 .define('w', Items.WHEAT)
-                .unlockedBy("has_wheat",
-                        inventoryTrigger(ItemPredicate.Builder.item()
-                                .of(items, Items.COCOA_BEANS, GeneralItemsRegistry.GROUND_COFFEE.get())
-                                .build()
+                .unlockedBy("has_cocoa_or_coffee",
+                        inventoryTrigger(
+                                ItemPredicate.Builder.item()
+                                        .of(items, Items.COCOA_BEANS, GeneralItemsRegistry.GROUND_COFFEE.get())
+                                        .build()
                         ))
                 .save(output);
         // ###### POPCHORUS
@@ -277,9 +346,10 @@ public class DataGenDefinitions {
                 .requires(Items.BOWL, 1)
                 .requires(Items.POPPED_CHORUS_FRUIT, 3)
                 .unlockedBy("has_chorus_fruit",
-                        inventoryTrigger(ItemPredicate.Builder.item()
-                                .of(items, Items.CHORUS_FRUIT)
-                                .build()
+                        inventoryTrigger(
+                                ItemPredicate.Builder.item()
+                                        .of(items, Items.CHORUS_FRUIT)
+                                        .build()
                         ))
                 .save(output);
         // ###### MELON PAN
@@ -292,9 +362,10 @@ public class DataGenDefinitions {
                 .define('w', Items.WHEAT)
                 .define('m', Items.MELON_SLICE)
                 .unlockedBy("has_melon",
-                        inventoryTrigger(ItemPredicate.Builder.item()
-                                .of(items, Items.MELON)
-                                .build()
+                        inventoryTrigger(
+                                ItemPredicate.Builder.item()
+                                        .of(items, Items.MELON)
+                                        .build()
                         ))
                 .save(output);
         // ###### MUFFIN
@@ -302,31 +373,35 @@ public class DataGenDefinitions {
                 .requires(Items.WHEAT, 1)
                 .requires(Items.PAPER, 1)
                 .unlockedBy("has_wheat",
-                        inventoryTrigger(ItemPredicate.Builder.item()
-                                .of(items, Items.WHEAT)
-                                .build()
+                        inventoryTrigger(
+                                ItemPredicate.Builder.item()
+                                        .of(items, Items.WHEAT)
+                                        .build()
                         ))
                 .save(output);
         // ################ MISC
-        ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, Items.BONE_MEAL, 1)
+        ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, Items.BONE_MEAL, 2)
                 .requires(GeneralItemsRegistry.COFFEE_CHERRIES.get(), 9)
                 .unlockedBy("has_coffee_cherries",
-                        inventoryTrigger(ItemPredicate.Builder.item()
-                                .of(items, GeneralItemsRegistry.COFFEE_CHERRIES.get()).build()
+                        inventoryTrigger(
+                                ItemPredicate.Builder.item()
+                                        .of(items, GeneralItemsRegistry.COFFEE_CHERRIES.get()).build()
                         ))
                 .save(output);
-        ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, Items.RED_DYE, 1)
+        ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, Items.RED_DYE, 2)
                 .requires(GeneralItemsRegistry.COFFEE_CHERRIES.get(), 1)
                 .unlockedBy("has_coffee_cherries",
-                        inventoryTrigger(ItemPredicate.Builder.item()
-                                .of(items, GeneralItemsRegistry.COFFEE_CHERRIES.get()).build()
+                        inventoryTrigger(
+                                ItemPredicate.Builder.item()
+                                        .of(items, GeneralItemsRegistry.COFFEE_CHERRIES.get()).build()
                         ))
                 .save(output);
-        ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, Items.BROWN_DYE, 1)
+        ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, Items.BROWN_DYE, 2)
                 .requires(GeneralItemsRegistry.ROASTED_COFFEE_BEANS.get(), 1)
                 .unlockedBy("has_coffee_cherries",
-                        inventoryTrigger(ItemPredicate.Builder.item()
-                                .of(items, GeneralItemsRegistry.COFFEE_CHERRIES.get()).build()
+                        inventoryTrigger(
+                                ItemPredicate.Builder.item()
+                                        .of(items, GeneralItemsRegistry.COFFEE_CHERRIES.get()).build()
                         ))
                 .save(output);
     }
@@ -374,21 +449,6 @@ public class DataGenDefinitions {
 
         BLOCKS.add(new DataGenBlock(BlocksRegistry.BROWNIE_BLOCK.get())
                         .setOnlyDropsSelf()
-//                        .withLootTable(
-//                                LootTable.lootTable().withPool(
-//                                        LootPool.lootPool()
-////                                        .when(
-////                                        LootItemBlockStatePropertyCondition.hasBlockStateProperties(BlocksRegistry.BROWNIE_BLOCK.get())
-////                                                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty())
-//                                                .add(LootItem.lootTableItem(GeneralItemsRegistry.ROASTED_COFFEE_BEANS.get()))
-//                                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0f, 3.0f)))
-//                                        )
-//                                        .withPool(
-//                                                LootPool.lootPool()
-//                                                        .add(LootItem.lootTableItem(GeneralItemsRegistry.GROUND_COFFEE.get()))
-//                                                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(10.0f, 30.0f)))
-//                                )
-//                        )
         );
         BLOCKS.add(new DataGenBlock(BlocksRegistry.COFFEE_GRINDER.get())
                 .setOnlyDropsSelf()

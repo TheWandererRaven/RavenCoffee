@@ -5,10 +5,10 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "minecraft:porkchop",
-              "minecraft:bread"
-            ]
+            "items": "minecraft:porkchop"
+          },
+          {
+            "items": "minecraft:bread"
           }
         ]
       },

@@ -1,17 +1,14 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_redstone_and_coffee": {
+    "has_coffee": {
       "conditions": {
         "items": [
           {
             "items": [
-              "minecraft:redstone",
-              "minecraft:iron_ingot"
+              "ravencoffee:ground_coffee",
+              "ravencoffee:ground_magma_coffee"
             ]
-          },
-          {
-            "items": "ravencoffee:ground_coffee"
           }
         ]
       },
@@ -19,7 +16,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "ravencoffee:coffee_machine"
+        "recipe": "ravencoffee:coffee_mug"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -27,12 +24,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_redstone_and_coffee"
+      "has_coffee"
     ]
   ],
   "rewards": {
     "recipes": [
-      "ravencoffee:coffee_machine"
+      "ravencoffee:coffee_mug"
     ]
   }
 }

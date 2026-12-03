@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_fruit": {
+    "has_fruit_and_bread": {
       "conditions": {
         "items": [
           {
@@ -10,6 +10,9 @@
               "minecraft:apple",
               "minecraft:sweet_berries"
             ]
+          },
+          {
+            "items": "minecraft:bread"
           }
         ]
       },
@@ -25,7 +28,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_fruit"
+      "has_fruit_and_bread"
     ]
   ],
   "rewards": {
