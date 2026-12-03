@@ -30,15 +30,16 @@ public class CoffeeGrindingRecipe implements Recipe<CoffeeGrindingRecipeInput> {
 
     @Override
     public boolean matches(CoffeeGrindingRecipeInput recipeInput, Level level) {
+        List<ItemStack> currentItems = recipeInput.ingredients().stream().filter(stack -> !stack.isEmpty()).toList();
         IntArrayList matchedIngredients = new IntArrayList();
         for(Ingredient ingredient : this.ingredients) {
             if(matchedIngredients.size() >= this.ingredients.size())
                 return false;
             boolean ingHasInput = false;
-            for(int i = 0; i < recipeInput.size(); i++) {
+            for(int i = 0; i < currentItems.size(); i++) {
                 if(matchedIngredients.contains(i))
                     continue;
-                if(ingredient.test(recipeInput.getItem(i))) {
+                if(ingredient.test(currentItems.get(i))) {
                     matchedIngredients.add(i);
                     ingHasInput = true;
                     break;
@@ -47,7 +48,7 @@ public class CoffeeGrindingRecipe implements Recipe<CoffeeGrindingRecipeInput> {
             if(!ingHasInput)
                 return false;
         }
-        return matchedIngredients.size() >= this.ingredients.size();
+        return matchedIngredients.size() == currentItems.size();
     }
 
     @Override
