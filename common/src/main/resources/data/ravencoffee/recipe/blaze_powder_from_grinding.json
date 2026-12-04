@@ -1,0 +1,11 @@
+{
+  "type": "ravencoffee:coffee_grinding",
+  "ingredients": [
+    "minecraft:blaze_rod",
+    "minecraft:blaze_rod"
+  ],
+  "result": {
+    "id": "minecraft:blaze_powder",
+    "count": 5
+  }
+}

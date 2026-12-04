@@ -1,0 +1,10 @@
+{
+  "type": "ravencoffee:coffee_grinding",
+  "ingredients": [
+    "minecraft:gravel"
+  ],
+  "result": {
+    "id": "minecraft:flint",
+    "count": 1
+  }
+}
