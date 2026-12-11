@@ -35,4 +35,9 @@ public class FabricRegistryUtil implements IRegistryUtil {
     public Holder<MobEffect> getMobEffect(ResourceLocation resourceLocation) {
         return BuiltInRegistries.MOB_EFFECT.get(resourceLocation).orElse(null);
     }
+
+    @Override
+    public <T extends BlockEntity> BlockEntityType<T> instantiateNewBlockEntityType(BiFunction<BlockPos, BlockState, T> factory, Block... validBlocks) {
+        return FabricBlockEntityTypeBuilder.<T>create(factory::apply, validBlocks).build();
+    }
 }

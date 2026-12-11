@@ -35,4 +35,13 @@ public class NeoForgeRegistryUtil implements IRegistryUtil {
     public Holder<MobEffect> getMobEffect(ResourceLocation resourceLocation) {
         return BuiltInRegistries.MOB_EFFECT.get(resourceLocation).orElse(null);
     }
+
+    @Override
+    public <T extends BlockEntity> BlockEntityType<T> instantiateNewBlockEntityType(BiFunction<BlockPos, BlockState, T> factory, Block... validBlocks) {
+        return new BlockEntityType<>(
+                factory::apply,
+                false,
+                validBlocks
+        );
+    }
 }
