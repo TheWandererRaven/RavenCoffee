@@ -2,6 +2,8 @@ package com.thewandererraven.ravencoffee.item;
 
 import com.thewandererraven.ravencoffee.Constants;
 import com.thewandererraven.ravencoffee.block.BlocksRegistry;
+import com.thewandererraven.ravencoffee.block.StackingMugsBlock;
+import com.thewandererraven.ravencoffee.block.blockentity.StackingMugsBlockEntity;
 import com.thewandererraven.ravencoffee.registry.RegistryObject;
 import com.thewandererraven.ravencoffee.registry.RegistryProvider;
 import net.minecraft.core.component.DataComponents;
@@ -9,6 +11,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
@@ -16,6 +19,8 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,12 +30,46 @@ public class GeneralItemsRegistry {
 
     public static final String _coffee_mug_id = "coffee_mug";
     public static final RegistryObject<Item> COFFEE_MUG =
-            ITEMS.register(_coffee_mug_id, () -> new Item(new Item.Properties()
-                    .setId(ResourceKey.create(
+            ITEMS.register(_coffee_mug_id, () -> new BlockItem(
+                    BlocksRegistry.STACKING_MUGS.get(),
+                    new Item.Properties().setId(ResourceKey.create(
                             Registries.ITEM,
                             ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, _coffee_mug_id)
                     ))
-            ));
+            ) {
+
+                @Override
+                protected boolean canPlace(BlockPlaceContext context, BlockState state) {
+                    boolean stackMugsCheck = true;
+                    BlockState placedOnBlock = context.getLevel().getBlockState(context.getClickedPos());
+                    if(placedOnBlock.getBlock().equals(BlocksRegistry.STACKING_MUGS.get()))
+                        stackMugsCheck = placedOnBlock.getValue(StackingMugsBlock.MUGS_COUNT) >= 9;
+                    return stackMugsCheck && super.canPlace(context, state);
+                }
+
+                @Override
+                public InteractionResult place(BlockPlaceContext context) {
+                    boolean isStackingMugsBlock = context.getLevel().getBlockState(context.getClickedPos()).is(BlocksRegistry.STACKING_MUGS.get());
+                    // Yes, I could make my own place method and no reuse the one from the parent, but I rather use as much as I can from the OG code
+                    if (!isStackingMugsBlock) {
+                        if (super.place(context).equals(InteractionResult.FAIL))
+                            return InteractionResult.FAIL;
+                    }
+                    if (context.getLevel().getBlockEntity(context.getClickedPos()) instanceof StackingMugsBlockEntity blockEntity) {
+                        ItemStack itemInHand = context.getItemInHand();
+                        if (itemInHand.is(this) && blockEntity.canPlaceItem(itemInHand)) {
+                            ItemStack newStack = itemInHand.copyWithCount(1);
+                            if (context.getPlayer() != null) {
+                                blockEntity.placeItem(newStack, context.getPlayer());
+                                if(isStackingMugsBlock)
+                                    StackingMugsBlock.playPlaceSound(context.getLevel().getBlockState(context.getClickedPos()), context.getClickedPos(), context.getLevel(), context.getPlayer());
+                            }
+                        }
+                        return InteractionResult.SUCCESS_SERVER;
+                    }
+                    return InteractionResult.PASS;
+                }
+            });
 
     public static final String _coffee_brew_id = "coffee_brew";
     public static final RegistryObject<Item> COFFEE_BREW =
