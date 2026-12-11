@@ -2,35 +2,35 @@
 	"credit": "The Wanderer Raven",
 	"texture_size": [32, 32],
 	"textures": {
-		"cup": "ravencoffee:block/coffee_mug_empty",
+		"mug": "ravencoffee:block/coffee_mug_empty",
 		"particle": "ravencoffee:block/coffee_mug_empty"
 	},
 	"elements": [
 		{
-			"name": "cup_main",
+			"name": "mug_main",
 			"from": [2, 0, 4],
 			"to": [14, 16, 16],
 			"rotation": {"angle": 0, "axis": "z", "origin": [6.5, 2, 6.5]},
 			"faces": {
-				"north": {"uv": [3, 3, 6, 7], "texture": "#cup"},
-				"east": {"uv": [0, 3, 3, 7], "texture": "#cup"},
-				"south": {"uv": [9, 3, 12, 7], "texture": "#cup"},
-				"west": {"uv": [6, 3, 9, 7], "texture": "#cup"},
-				"up": {"uv": [0, 0, 3, 3], "rotation": 90, "texture": "#cup"},
-				"down": {"uv": [9, 7, 12, 10], "rotation": 270, "texture": "#cup"}
+				"north": {"uv": [3, 3, 6, 7], "texture": "#mug"},
+				"east": {"uv": [0, 3, 3, 7], "texture": "#mug"},
+				"south": {"uv": [9, 3, 12, 7], "texture": "#mug"},
+				"west": {"uv": [6, 3, 9, 7], "texture": "#mug"},
+				"up": {"uv": [0, 0, 3, 3], "rotation": 90, "texture": "#mug"},
+				"down": {"uv": [9, 7, 12, 10], "rotation": 270, "texture": "#mug"}
 			}
 		},
 		{
-			"name": "cup_handle",
+			"name": "mug_handle",
 			"from": [6, 4, 0],
 			"to": [10, 12, 4],
 			"rotation": {"angle": 0, "axis": "z", "origin": [6.5, 2, 6.5]},
 			"faces": {
-				"north": {"uv": [14, 4, 15, 6], "texture": "#cup"},
-				"east": {"uv": [13, 4, 14, 6], "texture": "#cup"},
-				"west": {"uv": [15, 4, 16, 6], "texture": "#cup"},
-				"up": {"uv": [14, 3, 15, 4], "rotation": 90, "texture": "#cup"},
-				"down": {"uv": [14, 6, 15, 7], "rotation": 270, "texture": "#cup"}
+				"north": {"uv": [14, 4, 15, 6], "texture": "#mug"},
+				"east": {"uv": [13, 4, 14, 6], "texture": "#mug"},
+				"west": {"uv": [15, 4, 16, 6], "texture": "#mug"},
+				"up": {"uv": [14, 3, 15, 4], "rotation": 90, "texture": "#mug"},
+				"down": {"uv": [14, 6, 15, 7], "rotation": 270, "texture": "#mug"}
 			}
 		}
 	],
@@ -64,7 +64,7 @@
 	},
 	"groups": [
 		{
-			"name": "cup",
+			"name": "mug",
 			"origin": [0, 0, 0],
 			"color": 0,
 			"children": [0, 1]

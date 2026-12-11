@@ -129,6 +129,19 @@ public class BlocksRegistry {
                     .ignitedByLava()
             ));
 
+    public static final String _stacking_mugs_id = "stacking_mugs";
+    public static final RegistryObject<Block> STACKING_MUGS =
+            BLOCKS.register(_stacking_mugs_id, () -> new StackingMugsBlock(BlockBehaviour.Properties.of()
+                    .setId(ResourceKey.create(
+                            Registries.BLOCK,
+                            ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, _stacking_mugs_id)
+                    ))
+                    .forceSolidOn()
+                    .pushReaction(PushReaction.DESTROY)
+                    .sound(SoundType.DECORATED_POT)
+                    .instabreak()
+            ));
+
     public static void init() {
 
     }

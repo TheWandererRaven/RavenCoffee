@@ -20,4 +20,6 @@ public interface IRegistryUtil {
     <T extends AbstractContainerMenu> MenuType<T> buildMenuType(IMenuFactory<T> factory);
 
     Holder<MobEffect> getMobEffect(ResourceLocation resourceLocation);
+
+    <T extends BlockEntity> BlockEntityType<T> instantiateNewBlockEntityType(BiFunction<BlockPos, BlockState, T> factory, Block... validBlocks);
 }

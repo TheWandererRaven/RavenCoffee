@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "mugs_count=0,facing=north": {
+      "model": "ravencoffee:block/stacking_mugs_0"
+    },
+    "mugs_count=0,facing=south": {
+      "model": "ravencoffee:block/stacking_mugs_0", "y": 180
+    },
+    "mugs_count=0,facing=west": {
+      "model": "ravencoffee:block/stacking_mugs_0", "y": 270
+    },
+    "mugs_count=0,facing=east": {
+      "model": "ravencoffee:block/stacking_mugs_0", "y": 90
+    },
+    "mugs_count=1,facing=north": {
+      "model": "ravencoffee:block/stacking_mugs_1"
+    },
+    "mugs_count=1,facing=south": {
+      "model": "ravencoffee:block/stacking_mugs_1", "y": 180
+    },
+    "mugs_count=1,facing=west": {
+      "model": "ravencoffee:block/stacking_mugs_1", "y": 270
+    },
+    "mugs_count=1,facing=east": {
+      "model": "ravencoffee:block/stacking_mugs_1", "y": 90
+    },
+    "mugs_count=2,facing=north": {
+      "model": "ravencoffee:block/stacking_mugs_2"
+    },
+    "mugs_count=2,facing=south": {
+      "model": "ravencoffee:block/stacking_mugs_2", "y": 180
+    },
+    "mugs_count=2,facing=west": {
+      "model": "ravencoffee:block/stacking_mugs_2", "y": 270
+    },
+    "mugs_count=2,facing=east": {
+      "model": "ravencoffee:block/stacking_mugs_2", "y": 90
+    },
+    "mugs_count=3,facing=north": {
+      "model": "ravencoffee:block/stacking_mugs_3"
+    },
+    "mugs_count=3,facing=south": {
+      "model": "ravencoffee:block/stacking_mugs_3", "y": 180
+    },
+    "mugs_count=3,facing=west": {
+      "model": "ravencoffee:block/stacking_mugs_3", "y": 270
+    },
+    "mugs_count=3,facing=east": {
+      "model": "ravencoffee:block/stacking_mugs_3", "y": 90
+    },
+    "mugs_count=4,facing=north": {
+      "model": "ravencoffee:block/stacking_mugs_4"
+    },
+    "mugs_count=4,facing=south": {
+      "model": "ravencoffee:block/stacking_mugs_4", "y": 180
+    },
+    "mugs_count=4,facing=west": {
+      "model": "ravencoffee:block/stacking_mugs_4", "y": 270
+    },
+    "mugs_count=4,facing=east": {
+      "model": "ravencoffee:block/stacking_mugs_4", "y": 90
+    },
+    "mugs_count=5,facing=north": {
+      "model": "ravencoffee:block/stacking_mugs_5"
+    },
+    "mugs_count=5,facing=south": {
+      "model": "ravencoffee:block/stacking_mugs_5", "y": 180
+    },
+    "mugs_count=5,facing=west": {
+      "model": "ravencoffee:block/stacking_mugs_5", "y": 270
+    },
+    "mugs_count=5,facing=east": {
+      "model": "ravencoffee:block/stacking_mugs_5", "y": 90
+    },
+    "mugs_count=6,facing=north": {
+      "model": "ravencoffee:block/stacking_mugs_6"
+    },
+    "mugs_count=6,facing=south": {
+      "model": "ravencoffee:block/stacking_mugs_6", "y": 180
+    },
+    "mugs_count=6,facing=west": {
+      "model": "ravencoffee:block/stacking_mugs_6", "y": 270
+    },
+    "mugs_count=6,facing=east": {
+      "model": "ravencoffee:block/stacking_mugs_6", "y": 90
+    },
+    "mugs_count=7,facing=north": {
+      "model": "ravencoffee:block/stacking_mugs_7"
+    },
+    "mugs_count=7,facing=south": {
+      "model": "ravencoffee:block/stacking_mugs_7", "y": 180
+    },
+    "mugs_count=7,facing=west": {
+      "model": "ravencoffee:block/stacking_mugs_7", "y": 270
+    },
+    "mugs_count=7,facing=east": {
+      "model": "ravencoffee:block/stacking_mugs_7", "y": 90
+    },
+    "mugs_count=8,facing=north": {
+      "model": "ravencoffee:block/stacking_mugs_8"
+    },
+    "mugs_count=8,facing=south": {
+      "model": "ravencoffee:block/stacking_mugs_8", "y": 180
+    },
+    "mugs_count=8,facing=west": {
+      "model": "ravencoffee:block/stacking_mugs_8", "y": 270
+    },
+    "mugs_count=8,facing=east": {
+      "model": "ravencoffee:block/stacking_mugs_8", "y": 90
+    },
+    "mugs_count=9,facing=north": {
+      "model": "ravencoffee:block/stacking_mugs_9"
+    },
+    "mugs_count=9,facing=south": {
+      "model": "ravencoffee:block/stacking_mugs_9", "y": 180
+    },
+    "mugs_count=9,facing=west": {
+      "model": "ravencoffee:block/stacking_mugs_9", "y": 270
+    },
+    "mugs_count=9,facing=east": {
+      "model": "ravencoffee:block/stacking_mugs_9", "y": 90
+    }
+  }
+}

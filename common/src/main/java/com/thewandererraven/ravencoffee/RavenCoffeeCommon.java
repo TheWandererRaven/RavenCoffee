@@ -2,6 +2,7 @@ package com.thewandererraven.ravencoffee;
 
 import com.thewandererraven.ravenbrewslib.RavenBrewsLibCommon;
 import com.thewandererraven.ravencoffee.block.BlocksRegistry;
+import com.thewandererraven.ravencoffee.block.blockentity.RavenCoffeeBlockEntitiesRegistry;
 import com.thewandererraven.ravencoffee.brew.RavenBrewEffectsRegistry;
 import com.thewandererraven.ravencoffee.entitites.EntityTypesRegistry;
 import com.thewandererraven.ravencoffee.item.GeneralItemsRegistry;
@@ -41,6 +42,7 @@ public class RavenCoffeeCommon {
         RavenBrewEffectsRegistry.init();
         MenusRegistry.init();
         BlocksRegistry.init();
+        RavenCoffeeBlockEntitiesRegistry.init();
         GeneralItemsRegistry.init();
         EntityTypesRegistry.init();
         ModCreativeModTabs.init();
