@@ -11,7 +11,7 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 2.0,
+                "max": 3.0,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
@@ -27,18 +27,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 7.0,
+                "max": 5.0,
                 "min": 3.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "ravencoffee:coffee_beans_roasted_ground",
-          "weight": 8
-        },
-        {
-          "type": "minecraft:item",
-          "name": "ravencoffee:coffee_upgrade_smithing_template",
+          "name": "ravencoffee:ground_coffee",
           "weight": 6
         },
         {
@@ -48,14 +43,14 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 10.0,
+                "max": 5.0,
                 "min": 3.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "ravencoffee:coffee_beans_roasted",
-          "weight": 6
+          "name": "ravencoffee:roasted_coffee_beans",
+          "weight": 5
         },
         {
           "type": "minecraft:item",
@@ -87,26 +82,26 @@
               "function": "minecraft:set_count"
             }
           ],
-          "weight": 3
+          "weight": 2
         },
         {
           "type": "minecraft:item",
-          "name": "ravencoffee:sandwich_beef",
+          "name": "ravencoffee:beef_sandwich",
           "weight": 1
         },
         {
           "type": "minecraft:item",
-          "name": "ravencoffee:croissant_beef",
+          "name": "ravencoffee:beef_croissant",
           "weight": 1
         },
         {
           "type": "minecraft:item",
-          "name": "ravencoffee:bagel_beef",
+          "name": "ravencoffee:beef_bagel",
           "weight": 1
         },
         {
           "type": "minecraft:item",
-          "name": "ravencoffee:tiramisu_block",
+          "name": "ravencoffee:tiramisu",
           "weight": 1
         },
         {
@@ -123,11 +118,27 @@
           "type": "minecraft:item",
           "name": "minecraft:sugar",
           "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:snowball",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 7.0,
+                "min": 3.0
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "weight": 2
         }
       ],
       "rolls": {
         "type": "minecraft:uniform",
-        "max": 7.0,
+        "max": 6.0,
         "min": 3.0
       }
     }

@@ -11,7 +11,7 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 2.0,
+                "max": 3.0,
                 "min": 1.0
               },
               "function": "minecraft:set_count"
@@ -27,18 +27,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 7.0,
+                "max": 5.0,
                 "min": 3.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "ravencoffee:coffee_beans_roasted_ground",
-          "weight": 8
-        },
-        {
-          "type": "minecraft:item",
-          "name": "ravencoffee:coffee_upgrade_smithing_template",
+          "name": "ravencoffee:ground_coffee",
           "weight": 6
         },
         {
@@ -48,54 +43,86 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 10.0,
+                "max": 5.0,
                 "min": 3.0
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "ravencoffee:coffee_beans_roasted",
-          "weight": 6
+          "name": "ravencoffee:roasted_coffee_beans",
+          "weight": 5
         },
         {
           "type": "minecraft:item",
-          "name": "ravencoffee:coffee_eclair",
+          "name": "ravencoffee:brownie",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 3.0,
+                "min": 1.0
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
           "weight": 2
         },
         {
           "type": "minecraft:item",
-          "name": "ravencoffee:sandwich_ham",
+          "name": "ravencoffee:chicken_sandwich",
           "weight": 1
         },
         {
           "type": "minecraft:item",
-          "name": "ravencoffee:croissant_ham",
+          "name": "ravencoffee:chicken_croissant",
           "weight": 1
         },
         {
           "type": "minecraft:item",
-          "name": "ravencoffee:bagel_ham",
+          "name": "ravencoffee:chicken_bagel",
           "weight": 1
         },
         {
           "type": "minecraft:item",
-          "name": "ravencoffee:rosca_de_reyes_block",
+          "name": "ravencoffee:tiramisu",
           "weight": 1
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:melon_slice",
+          "name": "ravencoffee:brownie_block",
           "weight": 1
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:carrot",
+          "name": "minecraft:honey_bottle",
           "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:sugar",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:pumpkin",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 7.0,
+                "min": 3.0
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "weight": 2
         }
       ],
       "rolls": {
         "type": "minecraft:uniform",
-        "max": 7.0,
+        "max": 6.0,
         "min": 3.0
       }
     }
