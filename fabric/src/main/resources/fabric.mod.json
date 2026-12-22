@@ -37,6 +37,7 @@
     },
     "suggests": {
         "another-mod": "*"
-    }
+    },
+    "accessWidener": "ravencoffee.accesswidener"
 }
   
