@@ -27,6 +27,9 @@ loom {
     mixin {
         defaultRefmapName.set("${mod_id}.refmap.json")
     }
+    accessWidenerPath = project(':common').file(
+            'src/main/resources/ravencoffee.accesswidener'
+    )
     runs {
         client {
             client()

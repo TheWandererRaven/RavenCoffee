@@ -12,6 +12,7 @@ import com.thewandererraven.ravencoffee.platform.services.IBrewGuiDisplayHolder;
 import com.thewandererraven.ravencoffee.screen.CoffeeBrewingStationScreen;
 import com.thewandererraven.ravencoffee.screen.CoffeeGrinderScreen;
 import com.thewandererraven.ravencoffee.util.RavenCoffeeGeneralUtils;
+import com.thewandererraven.ravencoffee.worldgen.village.RavenCoffeeVillages;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.resources.ResourceLocation;
@@ -25,6 +26,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RegisterSelectItemModelPropertyEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
@@ -105,6 +107,11 @@ public class RavenCoffeeNeoForge {
                     EntityTypesRegistry.MUFFIN.get(),
                     ThrownItemRenderer::new
             );
+        }
+
+        @SubscribeEvent
+        public static void serverAboutToStart(ServerAboutToStartEvent event) {
+            RavenCoffeeVillages.register(event.getServer());
         }
     }
 

@@ -6,9 +6,11 @@ import com.thewandererraven.ravencoffee.networking.SyncBrewGuiDisplayDurationsPa
 import com.thewandererraven.ravencoffee.networking.SyncBrewGuiDisplayIconsPayload;
 import com.thewandererraven.ravencoffee.util.RavenCoffeeGeneralUtils;
 import com.thewandererraven.ravencoffee.worldgen.RavenCoffeeWorldPlacedFeatures;
+import com.thewandererraven.ravencoffee.worldgen.village.RavenCoffeeVillages;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.server.level.ServerPlayer;
@@ -51,5 +53,7 @@ public class RavenCoffeeFabric implements ModInitializer {
             }
             manager.sendAllInfoToClient();
         });
+
+        ServerLifecycleEvents.SERVER_STARTING.register(RavenCoffeeVillages::register);
     }
 }
